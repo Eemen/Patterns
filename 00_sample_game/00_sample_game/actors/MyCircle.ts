@@ -1,0 +1,69 @@
+import { Actor } from "./Actor.js";
+import { IMoveStrategy } from "./IMoveStrategy.js";
+import { StraightFallStrategy } from "./StraightFallStrategy.js";
+import { ZigZagFallStrategy } from "./ZigZagFallStrategy.js";
+import { CurveFallStrategy } from "./CurveFallStrategy.js";
+import { IObserver } from "./IObserver.js";
+
+export class MyCircle implements Actor, IObserver {
+  private x: number;
+  private y: number;
+  private color: string;
+  private radius: number;
+  private canvasHeight: number = 600;
+  private strategy: IMoveStrategy;
+
+  constructor(x: number = 100, y: number = 0, color: string = '#00FF00', radius: number = 15) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.radius = radius;
+    this.strategy = this.getRandomStrategy();
+  }
+
+  private getRandomStrategy(): IMoveStrategy {
+    const strategies = [
+      new StraightFallStrategy(),
+      new ZigZagFallStrategy(),
+      new CurveFallStrategy()
+    ];
+    return strategies[Math.floor(Math.random() * strategies.length)];
+  }
+
+  move(delta: number): void {
+    const pos = this.strategy.move(this.x, this.y, delta);
+    this.x = pos.x;
+    this.y = pos.y;
+
+    if (this.y > this.canvasHeight) {
+      this.y = 0;
+      this.x = Math.random() * 500;
+      this.strategy = this.getRandomStrategy();
+    }
+  }
+
+  render(ctx: CanvasRenderingContext2D): void {
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  onNotify(event: string): void {
+    if (event === "RECTANGLE_DEAD") {
+      console.log("Kreis: Oh je Rechteck tot");
+    }
+  }
+
+  getX(): number { return this.x; }
+  getY(): number { return this.y; }
+  getWidth(): number { return this.radius * 2; }
+  getHeight(): number { return this.radius * 2; }
+
+  collect(): void {
+    console.log("Kreis eingesammelt!");
+    this.y = 0;
+    this.x = Math.random() * 500;
+    this.strategy = this.getRandomStrategy();
+  }
+}
