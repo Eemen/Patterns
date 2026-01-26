@@ -10,6 +10,7 @@ class Game {
 }
 class GameFramework {
     /**
+     * Private constructor for Singleton Pattern
      * @param {Game} game - A game instance that implements the Game interface
      * @param {number} width - Canvas width
      * @param {number} height - Canvas height
@@ -43,6 +44,20 @@ class GameFramework {
             throw new Error("Could not get 2D context from canvas");
         }
         this.ctx = context;
+    }
+    /**
+     * Singleton Pattern: Get or create the single instance
+     * @param {Game} game - A game instance that implements the Game interface
+     * @param {number} width - Canvas width
+     * @param {number} height - Canvas height
+     * @param {string} canvasId - Canvas element ID
+     * @returns {GameFramework} The singleton instance
+     */
+    static getInstance(game, width = 800, height = 600, canvasId = "gameCanvas") {
+        if (!GameFramework.instance) {
+            GameFramework.instance = new GameFramework(game, width, height, canvasId);
+        }
+        return GameFramework.instance;
     }
     /**
      * Add a game object to the scene
@@ -150,4 +165,6 @@ class GameFramework {
         this.ctx.fillText(text, x, y);
     }
 }
+// Singleton Pattern: Private static instance
+GameFramework.instance = null;
 export { Game, GameFramework };

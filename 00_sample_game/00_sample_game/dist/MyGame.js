@@ -67,6 +67,7 @@ class MyGame extends Game {
     }
 }
 const game = new MyGame();
-const framework = new GameFramework(game, 600, 600);
+// Singleton Pattern: getInstance() statt new GameFramework()
+const framework = GameFramework.getInstance(game, 600, 600);
 framework.start();
 console.log("test");
