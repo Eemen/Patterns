@@ -3,7 +3,7 @@ import { MyRectangle } from "./MyRectangle.js";
 import { MyCircle } from "./MyCircle.js";
 import { MyTriangle } from "./MyTriangle.js";
 
-export class ShapeFactory {
+export class ActorFactory {
   static createRectangle(yOffset: number = 0): MyRectangle {
     const x = Math.random() * 500;
     const y = -yOffset;

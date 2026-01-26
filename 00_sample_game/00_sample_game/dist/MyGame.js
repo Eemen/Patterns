@@ -1,13 +1,13 @@
 // MyGame - Example implementation of Game interface
 import { Game, GameFramework } from "./GameFramework.js";
-import { ShapeFactory } from "./actors/RectangleFactory.js";
+import { ActorFactory } from "./actors/ActorFactory.js";
 import { Player } from "./actors/Player.js";
 class MyGame extends Game {
     constructor() {
         super(...arguments);
-        this.rectangles = ShapeFactory.createRectangles(5);
-        this.circles = ShapeFactory.createCircles(4);
-        this.triangles = ShapeFactory.createTriangles(3);
+        this.rectangles = ActorFactory.createRectangles(5);
+        this.circles = ActorFactory.createCircles(4);
+        this.triangles = ActorFactory.createTriangles(3);
         this.shapes = [];
         this.player = new Player();
         this.canvas = null;

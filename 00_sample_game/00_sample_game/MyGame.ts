@@ -1,7 +1,7 @@
 // MyGame - Example implementation of Game interface
 import { Game, GameFramework } from "./GameFramework.js";
 import { Actor } from "./actors/Actor.js";
-import { ShapeFactory } from "./actors/RectangleFactory.js";
+import { ActorFactory } from "./actors/ActorFactory.js";
 import { MyRectangle } from "./actors/MyRectangle.js";
 import { MyCircle } from "./actors/MyCircle.js";
 import { MyTriangle } from "./actors/MyTriangle.js";
@@ -10,9 +10,9 @@ import { Player } from "./actors/Player.js";
 
 
 class MyGame extends Game {
-  private rectangles: MyRectangle[] = ShapeFactory.createRectangles(5);
-  private circles: MyCircle[] = ShapeFactory.createCircles(4);
-  private triangles: MyTriangle[] = ShapeFactory.createTriangles(3);
+  private rectangles: MyRectangle[] = ActorFactory.createRectangles(5);
+  private circles: MyCircle[] = ActorFactory.createCircles(4);
+  private triangles: MyTriangle[] = ActorFactory.createTriangles(3);
   private shapes: Actor[] = [];
   private player: Player = new Player();
   private canvas: HTMLCanvasElement | null = null;
